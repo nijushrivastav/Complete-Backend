@@ -10,7 +10,7 @@ POST => server per data send krna ho
 PATCH => server per data already h or us data ko update krna ho
 DELETE => server per data h or us data ko delete krna ho
 
-database password => cbGcgsbA0P7NZFv9
+
 c - create
 u - update
 r - read
