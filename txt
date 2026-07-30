@@ -1,0 +1,20 @@
+npm init -y => nodejs application initiate
+
+
+npm i express =>  install express package
+
+server.js
+
+GET => Server se data fetch krva na ho tab use krte h
+POST => server per data send krna ho 
+PATCH => server per data already h or us data ko update krna ho
+DELETE => server per data h or us data ko delete krna ho
+
+database password => cbGcgsbA0P7NZFv9
+c - create
+u - update
+r - read
+d - delete
+
+
+mongodb+srv://nijushrivastavaa_db_user:fWqwIBB8vRN76YAE@ytcompletebackend.25il5da.mongodb.net/
