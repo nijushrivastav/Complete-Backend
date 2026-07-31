@@ -1,52 +1,73 @@
-// server ko create krna 
-const express = require("express")
+const express = require('express');
+const noteModel = require("./models/note.model")
 
 
-const app = express()
-app.use(express.json())
 
+const app = express();
+app.use(express.json());  // middleware
 
-const notes = []
-/* title , sescription */
-//  POST /notes
-app.post('/notes',(req, res) => {
-    notes.push(req.body)
+//  note = {title, description}
+// POST /notes => Create a notes
+// GET / notes => Get all notes
+// DELETE /notes/:id => Delete a note
+// PATCH/notes/:id => Update a note
 
-    res.status(201).json({
-        message: "note created successfully"
+app.post("/notes", async (req, res) => {
+
+    const data = req.body;
+     await noteModel.create({
+        title: data.title,
+        description: data.description
     })
+
+res.status(201).json({
+    message: "Note created"
 })
 
-//  GET /notes
-app.get('/notes',(req,res) =>{
+})
+
+
+app.get('/notes', async(req,res) => {
+
+
+    const notes= await noteModel.find()   // array return
+
+
+//  find => [{}, {1}] or []
+//  findone => {} or null
+
     res.status(200).json({
-        message: "notes fetched successfully" ,
+        message: "Notes fetched successfully",
         notes: notes
     })
-} )
+});
 
-// DELETE /notes/:index - 1
-app.delete('/notes/:index',(req,res) => {
-    
-    const index = req.params.index
+app.delete("/notes/:id", async (req, res) => {
+      const id = req.params.id
 
-    delete notes [index]
+      await noteModel.findOneAndDelete({
+        _id: id
+      })
 
-    res.status(200).json({
-        message: "note delete successfully"
-    })
+      res.status(200).json({
+        message: "Note deleted successfully"
+      })
 })
 
-// PATCH /notes
-app.patch("/notes/:index", (req,res) =>{
-    const index = req.params.index
-    const description = req.body.description
 
-    notes[index].description = description
+app.patch("/notes/:id", async (req, res) => {
+       const id = req.params.id
+       const description = req.body.description
 
-    res.status(200).json({
-        message: "note updated successfully"
-    })
+       await noteModel.findOneAndUpdate({ _id: id}, {description: description})
+        
+       res.status(200).json({
+        message: "Note updated successfully"
+       })
+
 })
+
+
+
 
 module.exports = app

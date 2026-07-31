@@ -16,5 +16,7 @@ u - update
 r - read
 d - delete
 
-
-mongodb+srv://nijushrivastavaa_db_user:fWqwIBB8vRN76YAE@ytcompletebackend.25il5da.mongodb.net/
+POST /notes => Create a notes
+GET / notes => Get all notes
+DELETE /notes/:id => Delete a note
+PATCH/notes/:id => Update a note
